@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="XABAR.UZ — O'zbekistonning eng so'nggi yangiliklari, siyosat, iqtisodiyot, texnologiya va madaniyat haqida." />
+  <meta name="keywords" content="xabar, yangiliklar, uzbekiston, siyosat, iqtisodiyot, texnologiya" />
+  <title>XABAR.UZ — So'nggi Yangiliklar</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar" id="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-left">
+        <span id="live-date"></span>
+        <span class="topbar-divider">|</span>
+        <span id="live-time" class="topbar-time"></span>
+        <span class="topbar-divider">|</span>
+        <span id="weather-widget">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          Toshkent: <strong>24°C</strong>
+        </span>
+      </div>
+      <div class="topbar-right">
+        <span class="lang-switcher">
+          <button class="lang-btn active" id="lang-uz" onclick="switchLang('uz')">UZ</button>
+          <button class="lang-btn" id="lang-ru" onclick="switchLang('ru')">RU</button>
+          <button class="lang-btn" id="lang-en" onclick="switchLang('en')">EN</button>
+        </span>
+        <div class="topbar-socials">
+          <a href="#" class="social-link" aria-label="Telegram" title="Telegram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.17 13.585l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.978.974z"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Instagram" title="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="social-link" aria-label="YouTube" title="YouTube">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="#" class="logo" id="logo-link">
+        <div class="logo-icon">X</div>
+        <div class="logo-text">
+          <span class="logo-main">XABAR</span><span class="logo-dot">.UZ</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="main-nav">
+        <ul class="nav-list">
+          <li><a href="#" class="nav-link active" data-cat="all" onclick="filterCategory('all', this)"><span data-i18n="nav_home">Bosh sahifa</span></a></li>
+          <li><a href="#" class="nav-link" data-cat="politics" onclick="filterCategory('politics', this)"><span data-i18n="nav_politics">Siyosat</span></a></li>
+          <li><a href="#" class="nav-link" data-cat="economy" onclick="filterCategory('economy', this)"><span data-i18n="nav_economy">Iqtisodiyot</span></a></li>
+          <li><a href="#" class="nav-link" data-cat="tech" onclick="filterCategory('tech', this)"><span data-i18n="nav_tech">Texnologiya</span></a></li>
+          <li><a href="#" class="nav-link" data-cat="sport" onclick="filterCategory('sport', this)"><span data-i18n="nav_sport">Sport</span></a></li>
+          <li><a href="#" class="nav-link" data-cat="culture" onclick="filterCategory('culture', this)"><span data-i18n="nav_culture">Madaniyat</span></a></li>
+          <li><a href="#" class="nav-link" data-cat="society" onclick="filterCategory('society', this)"><span data-i18n="nav_society">Jamiyat</span></a></li>
+          <li><a href="#" class="nav-link" data-cat="world" onclick="filterCategory('world', this)"><span data-i18n="nav_world">Dunyo</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="search-toggle" id="search-toggle" aria-label="Qidirish" onclick="toggleSearch()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMobileMenu()">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- SEARCH BAR -->
+    <div class="search-bar" id="search-bar">
+      <div class="container">
+        <div class="search-input-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="text" id="search-input" placeholder="Yangilik qidirish..." oninput="searchNews(this.value)" autocomplete="off" />
+          <button class="search-close" onclick="toggleSearch()">✕</button>
+        </div>
+        <div class="search-results" id="search-results"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BREAKING NEWS TICKER -->
+  <div class="breaking-ticker" id="breaking-ticker">
+    <div class="container ticker-inner">
+      <span class="breaking-label">
+        <span class="breaking-dot"></span>
+        <span data-i18n="breaking">TEZKOR</span>
+      </span>
+      <div class="ticker-track-wrap">
+        <div class="ticker-track" id="ticker-track"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="main" id="main-content">
+    <div class="container">
+
+      <!-- HERO SECTION -->
+      <section class="hero-section" id="hero-section">
+        <div class="hero-featured" id="hero-featured"></div>
+        <div class="hero-sidebar" id="hero-sidebar"></div>
+      </section>
+
+      <!-- CATEGORY FILTER CHIPS -->
+      <div class="category-chips" id="category-chips">
+        <button class="chip active" onclick="filterCategory('all', this)" data-cat="all"><span data-i18n="chip_all">Barchasi</span></button>
+        <button class="chip" onclick="filterCategory('politics', this)" data-cat="politics"><span data-i18n="chip_politics">Siyosat</span></button>
+        <button class="chip" onclick="filterCategory('economy', this)" data-cat="economy"><span data-i18n="chip_economy">Iqtisodiyot</span></button>
+        <button class="chip" onclick="filterCategory('tech', this)" data-cat="tech"><span data-i18n="chip_tech">Texnologiya</span></button>
+        <button class="chip" onclick="filterCategory('sport', this)" data-cat="sport"><span data-i18n="chip_sport">Sport</span></button>
+        <button class="chip" onclick="filterCategory('culture', this)" data-cat="culture"><span data-i18n="chip_culture">Madaniyat</span></button>
+        <button class="chip" onclick="filterCategory('society', this)" data-cat="society"><span data-i18n="chip_society">Jamiyat</span></button>
+        <button class="chip" onclick="filterCategory('world', this)" data-cat="world"><span data-i18n="chip_world">Dunyo</span></button>
+      </div>
+
+      <!-- MAIN GRID -->
+      <section class="content-layout">
+        <!-- NEWS GRID -->
+        <div class="news-main" id="news-main">
+          <div class="section-header">
+            <h2 class="section-title" id="section-title"><span data-i18n="latest_news">So'nggi yangiliklar</span></h2>
+            <div class="section-line"></div>
+          </div>
+          <div class="news-grid" id="news-grid"></div>
+          <div class="load-more-wrap">
+            <button class="btn-load-more" id="load-more-btn" onclick="loadMore()"><span data-i18n="load_more">Ko'proq ko'rish</span></button>
+          </div>
+        </div>
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+          <!-- Popular -->
+          <div class="sidebar-widget" id="popular-widget">
+            <div class="widget-header">
+              <h3 class="widget-title"><span data-i18n="popular">Mashhur yangiliklar</span></h3>
+            </div>
+            <ol class="popular-list" id="popular-list"></ol>
+          </div>
+
+          <!-- Ad Banner -->
+          <div class="ad-banner">
+            <div class="ad-label">Reklama</div>
+            <div class="ad-content">
+              <div class="ad-graphic">
+                <div class="ad-circle c1"></div>
+                <div class="ad-circle c2"></div>
+                <div class="ad-circle c3"></div>
+                <p class="ad-text">XABAR.UZ da reklama joylashtiring</p>
+                <a href="#" class="ad-cta">Batafsil</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tags -->
+          <div class="sidebar-widget" id="tags-widget">
+            <div class="widget-header">
+              <h3 class="widget-title"><span data-i18n="popular_tags">Teglar</span></h3>
+            </div>
+            <div class="tags-cloud" id="tags-cloud"></div>
+          </div>
+
+          <!-- Newsletter -->
+          <div class="sidebar-widget newsletter-widget">
+            <div class="widget-header">
+              <h3 class="widget-title"><span data-i18n="newsletter">Obuna bo'ling</span></h3>
+            </div>
+            <p class="newsletter-desc" data-i18n="newsletter_desc">So'nggi yangiliklar elektron pochtangizga kelsin</p>
+            <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+              <input type="email" id="newsletter-email" placeholder="Email manzilingiz" required />
+              <button type="submit" class="btn-subscribe"><span data-i18n="subscribe">Obuna</span></button>
+            </form>
+            <p class="newsletter-success" id="newsletter-success" style="display:none;">✅ Muvaffaqiyatli obuna bo'ldingiz!</p>
+          </div>
+        </aside>
+      </section>
+
+      <!-- VIDEO SECTION -->
+      <section class="video-section" id="video-section">
+        <div class="section-header">
+          <h2 class="section-title"><span data-i18n="video_news">Video yangiliklar</span></h2>
+          <div class="section-line"></div>
+        </div>
+        <div class="video-grid" id="video-grid"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="footer">
+    <div class="footer-top">
+      <div class="container footer-top-inner">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <div class="logo-icon">X</div>
+            <div class="logo-text">
+              <span class="logo-main">XABAR</span><span class="logo-dot">.UZ</span>
+            </div>
+          </div>
+          <p class="footer-desc">O'zbekistonning eng yirik axborot portali. Har kuni, har soat dolzarb yangiliklar.</p>
+          <div class="footer-socials">
+            <a href="#" class="footer-social" aria-label="Telegram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.17 13.585l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.978.974z"/></svg>
+            </a>
+            <a href="#" class="footer-social" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" class="footer-social" aria-label="YouTube">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+            </a>
+            <a href="#" class="footer-social" aria-label="Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-links-grid">
+          <div class="footer-col">
+            <h4 class="footer-col-title">Kategoriyalar</h4>
+            <ul>
+              <li><a href="#">Siyosat</a></li>
+              <li><a href="#">Iqtisodiyot</a></li>
+              <li><a href="#">Texnologiya</a></li>
+              <li><a href="#">Sport</a></li>
+              <li><a href="#">Madaniyat</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-col-title">Portal haqida</h4>
+            <ul>
+              <li><a href="#">Biz haqimizda</a></li>
+              <li><a href="#">Tahririyat</a></li>
+              <li><a href="#">Reklama</a></li>
+              <li><a href="#">Kontaktlar</a></li>
+              <li><a href="#">RSS lenta</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-col-title">Qoidalar</h4>
+            <ul>
+              <li><a href="#">Foydalanish shartlari</a></li>
+              <li><a href="#">Maxfiylik siyosati</a></li>
+              <li><a href="#">Muallif huquqlari</a></li>
+              <li><a href="#">Cookie siyosati</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-col-title">Aloqa</h4>
+            <ul>
+              <li><a href="mailto:info@xabar.uz">info@xabar.uz</a></li>
+              <li><a href="tel:+998712345678">+998 71 234-56-78</a></li>
+              <li><a href="#">Toshkent, Chilonzor</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>© <span id="footer-year"></span> XABAR.UZ. Barcha huquqlar himoyalangan.</p>
+        <p>Sayt materiallaridan foydalanilganda manba ko'rsatilishi shart.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCROLL TO TOP -->
+  <button class="scroll-top" id="scroll-top" aria-label="Yuqoriga" onclick="scrollToTop()">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <!-- ARTICLE MODAL -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+    <div class="article-modal" id="article-modal">
+      <button class="modal-close" onclick="closeModal(null, true)" aria-label="Yopish">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <div class="modal-content" id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- COOKIE NOTICE -->
+  <div class="cookie-notice" id="cookie-notice">
+    <div class="cookie-inner">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <p>Bu sayt foydalanuvchi tajribasini yaxshilash uchun cookie-fayllardan foydalanadi. <a href="#">Batafsil</a></p>
+      <button onclick="acceptCookies()" id="accept-cookies">Qabul qilish</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
